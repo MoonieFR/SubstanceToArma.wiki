@@ -142,3 +142,17 @@ The **PAA** format supports transparency, and to use it, you must start with unc
 - Water
 - WaterSimple
 
+Why is it so difficult to convert my maps from a metal workflow to SMDI :
+ㅤ
+SMDI maps are composed of:
+      :red_square:  = White
+      :green_square:  = Specular map
+      :blue_square:  = Glossiness map
+
+While Glossiness maps can be replaced by Roughness maps (because you can actually invert a glossiness map), metallic maps are not equivalent to specular maps. This is because the shading method is totally different.
+
+Metallic maps are in grayscale (black and white)
+     0 =     :black_large_square:  Black   =   Non-metallic
+      1 =     :white_large_square:  White   =   Fully metallic
+
+Specular maps are based on RGB values that dictate how the reflection should work. They are RGB, they don't work in the same way and can't be interchanged.
